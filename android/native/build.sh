@@ -44,12 +44,14 @@ select_abi() { # abi: sets the per-ABI toolchain and directories
             CPU_FAMILY=arm CPU=armv7-a FFMPEG_ARCH=(--arch=arm --cpu=armv7-a --enable-neon) ;;
         *) echo "unsupported ABI $ABI" >&2; exit 1 ;;
     esac
-    CC="$TOOLCHAIN/bin/$TRIPLE$API-clang"
-    CXX="$TOOLCHAIN/bin/$TRIPLE$API-clang++"
+    CC="$TOOLCHAIN/bin/clang"
+    CXX="$TOOLCHAIN/bin/clang++"
     BUILD="$ROOT/build/$ABI"
     PREFIX="$ROOT/prefix/$ABI"
     OUT="$ROOT/out/jniLibs/$ABI"
     export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig"
+    export CFLAGS="--target=$TRIPLE$API"
+    export CXXFLAGS="--target=$TRIPLE$API"
 }
 
 log() { printf '\033[1;34m==> %s\033[0m\n' "$*"; }
@@ -119,6 +121,8 @@ strip = '$TOOLCHAIN/bin/llvm-strip'
 pkg-config = 'pkg-config'
 
 [built-in options]
+c_args = ['--target=$TRIPLE$API']
+cpp_args = ['--target=$TRIPLE$API']
 c_link_args = ['$LDFLAGS_COMMON']
 cpp_link_args = ['$LDFLAGS_COMMON']
 
