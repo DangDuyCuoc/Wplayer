@@ -22,9 +22,6 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -34,6 +31,9 @@ jobs:
         run: cargo install cargo-ndk
 
       - name: Build Debug APK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/27.0.12077973
         run: |
           cd android
           chmod +x gradlew
