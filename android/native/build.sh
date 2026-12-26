@@ -44,8 +44,8 @@ select_abi() { # abi: sets the per-ABI toolchain and directories
             CPU_FAMILY=arm CPU=armv7-a FFMPEG_ARCH=(--arch=arm --cpu=armv7-a --enable-neon) ;;
         *) echo "unsupported ABI $ABI" >&2; exit 1 ;;
     esac
-    CC="$TOOLCHAIN/bin/clang --target=$TRIPLE$API"
-    CXX="$TOOLCHAIN/bin/clang++ --target=$TRIPLE$API"
+    CC="$TOOLCHAIN/bin/clang"
+    CXX="$TOOLCHAIN/bin/clang++"
     BUILD="$ROOT/build/$ABI"
     PREFIX="$ROOT/prefix/$ABI"
     OUT="$ROOT/out/jniLibs/$ABI"
