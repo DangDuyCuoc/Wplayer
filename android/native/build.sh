@@ -179,6 +179,8 @@ build_ffmpeg() {
             --ar="$TOOLCHAIN/bin/llvm-ar" --nm="$TOOLCHAIN/bin/llvm-nm" \
             --ranlib="$TOOLCHAIN/bin/llvm-ranlib" --strip="$TOOLCHAIN/bin/llvm-strip" \
             --sysroot="$SYSROOT" \
+            --extra-cflags="--target=$TRIPLE$API" \
+            --extra-cxxflags="--target=$TRIPLE$API" \
             --pkg-config=pkg-config --pkg-config-flags=--static \
             --extra-ldflags="$LDFLAGS_COMMON" \
             --enable-shared --disable-static --enable-pic \
