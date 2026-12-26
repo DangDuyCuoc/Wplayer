@@ -37,10 +37,15 @@ jobs:
           pip install --upgrade pip
           pip install meson
 
+      - name: Install NDK 30.0.16248370
+        run: |
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME "ndk;30.0.16248370"
+
       - name: Build Native Libraries
         run: |
           export ANDROID_HOME=/usr/local/lib/android/sdk
-          export ANDROID_NDK_HOME=$(ls -d $ANDROID_HOME/ndk/* | head -n 1)
+          export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370
           echo "Using NDK: $ANDROID_NDK_HOME"
           cd android
           chmod +x native/build.sh
@@ -49,7 +54,7 @@ jobs:
       - name: Build Debug APK
         run: |
           export ANDROID_HOME=/usr/local/lib/android/sdk
-          export ANDROID_NDK_HOME=$(ls -d $ANDROID_HOME/ndk/* | head -n 1)
+          export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370
           cd android
           chmod +x gradlew
           ./gradlew :app:assembleDebug
