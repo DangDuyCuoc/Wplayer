@@ -44,8 +44,8 @@ select_abi() { # abi: sets the per-ABI toolchain and directories
             CPU_FAMILY=arm CPU=armv7-a FFMPEG_ARCH=(--arch=arm --cpu=armv7-a --enable-neon) ;;
         *) echo "unsupported ABI $ABI" >&2; exit 1 ;;
     esac
-    CC="$TOOLCHAIN/bin/clang --target=$TRIPLE$API --sysroot=$SYSROOT"
-    CXX="$TOOLCHAIN/bin/clang++ --target=$TRIPLE$API --sysroot=$SYSROOT"
+    CC="$TOOLCHAIN/bin/${TRIPLE}${API}-clang"
+    CXX="$TOOLCHAIN/bin/${TRIPLE}${API}-clang++"
     BUILD="$ROOT/build/$ABI"
     PREFIX="$ROOT/prefix/$ABI"
     OUT="$ROOT/out/jniLibs/$ABI"
@@ -178,7 +178,9 @@ build_ffmpeg() {
             --cc="$CC" --cxx="$CXX" \
             --ar="$TOOLCHAIN/bin/llvm-ar" --nm="$TOOLCHAIN/bin/llvm-nm" \
             --ranlib="$TOOLCHAIN/bin/llvm-ranlib" --strip="$TOOLCHAIN/bin/llvm-strip" \
+            --sysroot="$SYSROOT" \
             --pkg-config=pkg-config --pkg-config-flags=--static \
+            --extra-ldflags="$LDFLAGS_COMMON" \
             --enable-shared --disable-static --enable-pic \
             --disable-debug --disable-doc --disable-programs --disable-avdevice \
             --enable-jni --enable-mediacodec \
