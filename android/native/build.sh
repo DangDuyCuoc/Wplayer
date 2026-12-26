@@ -44,14 +44,14 @@ select_abi() { # abi: sets the per-ABI toolchain and directories
             CPU_FAMILY=arm CPU=armv7-a FFMPEG_ARCH=(--arch=arm --cpu=armv7-a --enable-neon) ;;
         *) echo "unsupported ABI $ABI" >&2; exit 1 ;;
     esac
-    CC="$TOOLCHAIN/bin/clang"
-    CXX="$TOOLCHAIN/bin/clang++"
+    CC="$TOOLCHAIN/bin/clang --target=$TRIPLE$API --sysroot=$SYSROOT"
+    CXX="$TOOLCHAIN/bin/clang++ --target=$TRIPLE$API --sysroot=$SYSROOT"
     BUILD="$ROOT/build/$ABI"
     PREFIX="$ROOT/prefix/$ABI"
     OUT="$ROOT/out/jniLibs/$ABI"
     export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig"
-    export CFLAGS="--target=$TRIPLE$API --sysroot=$SYSROOT"
-    export CXXFLAGS="--target=$TRIPLE$API --sysroot=$SYSROOT"
+    export CFLAGS=""
+    export CXXFLAGS=""
 }
 
 log() { printf '\033[1;34m==> %s\033[0m\n' "$*"; }
@@ -178,11 +178,7 @@ build_ffmpeg() {
             --cc="$CC" --cxx="$CXX" \
             --ar="$TOOLCHAIN/bin/llvm-ar" --nm="$TOOLCHAIN/bin/llvm-nm" \
             --ranlib="$TOOLCHAIN/bin/llvm-ranlib" --strip="$TOOLCHAIN/bin/llvm-strip" \
-            --sysroot="$SYSROOT" \
-            --extra-cflags="--target=$TRIPLE$API --sysroot=$SYSROOT" \
-            --extra-cxxflags="--target=$TRIPLE$API --sysroot=$SYSROOT" \
             --pkg-config=pkg-config --pkg-config-flags=--static \
-            --extra-ldflags="--target=$TRIPLE$API --sysroot=$SYSROOT $LDFLAGS_COMMON" \
             --enable-shared --disable-static --enable-pic \
             --disable-debug --disable-doc --disable-programs --disable-avdevice \
             --enable-jni --enable-mediacodec \
