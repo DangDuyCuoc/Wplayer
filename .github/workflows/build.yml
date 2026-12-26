@@ -40,11 +40,11 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'ndk;30.0.16248370 platform-tools build-tools;34.0.0'
+          packages: 'ndk;27.0.12077973 platform-tools build-tools;34.0.0'
 
       - name: Build Native Libraries
         run: |
-          export ANDROID_NDK_HOME=${ANDROID_NDK_HOME:-$ANDROID_HOME/ndk/30.0.16248370}
+          export ANDROID_NDK_HOME=${ANDROID_NDK_HOME:-$ANDROID_HOME/ndk/27.0.12077973}
           echo "Using NDK: $ANDROID_NDK_HOME"
           cd android
           chmod +x native/build.sh
@@ -52,7 +52,7 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          export ANDROID_NDK_HOME=${ANDROID_NDK_HOME:-$ANDROID_HOME/ndk/30.0.16248370}
+          export ANDROID_NDK_HOME=${ANDROID_NDK_HOME:-$ANDROID_HOME/ndk/27.0.12077973}
           cd android
           chmod +x gradlew
           ./gradlew :app:assembleDebug
